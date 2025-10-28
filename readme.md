@@ -33,7 +33,6 @@ all team repo readmes are mirrored here with unique filenames:
 
 **oct 28, 1550 PDT:**
 * **`xzv***-...-readme-kae3g-teamkae3gtravel12.md`** → this file (snapshot)
-* **`xzv***-...-readme-org-kae3g-teamkae3gtravel12.md`** → org version (snapshot)
 
 **oct 28, earlier:**
 * `xzvbdh-...-24-hour-journey-summary.md` → 24-hour recap!
