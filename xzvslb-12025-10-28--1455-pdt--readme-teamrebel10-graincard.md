@@ -28,7 +28,7 @@ think of them like:
 
 ---
 
-## 🦀 implementation
+## ⚒️ implementation
 
 ### language: steel
 

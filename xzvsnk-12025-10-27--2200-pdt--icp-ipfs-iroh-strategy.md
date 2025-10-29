@@ -13,7 +13,7 @@ We want to build **shine.brave** (or grain12.com) with:
 - ⚡ **Dynamic content** (not just static HTML!)
 - 🌀 **φ-Vortex navigation** (interactive, real-time!)
 - 🔐 **Decentralized** (no single point of failure!)
-- 🦀 **Rust-powered** (Steel backend!)
+- ⚒️ **Rust-powered** (Steel backend!)
 - 🌊 **Real-time updates** (live data!)
 
 **The Brave challenge** uses Unstoppable Domains + IPFS...
@@ -103,7 +103,7 @@ Output:    Dynamic HTML + JSON API
 
 ---
 
-## 🦀 OPTION 3: Iroh (Rust IPFS Alternative)
+## ⚒️ OPTION 3: Iroh (Rust IPFS Alternative)
 
 ### What It Is:
 - **Rust networking library** (by Number 0 / n0.computer)
@@ -204,7 +204,7 @@ Browser: Renders with dynamic data!
 
 ---
 
-## 🦀 RUST + STEEL + ICP = PERFECT!
+## ⚒️ RUST + STEEL + ICP = PERFECT!
 
 ### Why This Stack Works:
 
@@ -237,7 +237,7 @@ Svelte renders φ-vortex
 User taps → spirals inward!
 ```
 
-**ALL ON-CHAIN! ALL DECENTRALIZED! ALL RUST!** 🦀⚡
+**ALL ON-CHAIN! ALL DECENTRALIZED! ALL RUST!** ⚒️⚡
 
 ---
 
@@ -349,5 +349,5 @@ pub fn store_graincard(content: &str) -> SteelVal {
 **Next**: Learn ICP Rust development  
 **Voice**: Glow G2  
 
-now == next + 1 🌾⚡🌊🦀✨
+now == next + 1 🌾⚡🌊⚒️✨
 

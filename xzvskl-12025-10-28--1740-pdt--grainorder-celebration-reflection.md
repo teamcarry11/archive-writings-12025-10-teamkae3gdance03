@@ -71,7 +71,7 @@ here's what the AI assistant said when asked to appreciate the work:
 
 let me walk you through what makes this moment special, in a way that connects the technical achievement to the deeper philosophy.
 
-### the carry logic breakthrough 🦀
+### the carry logic breakthrough ⚒️
 
 remember when we were jumping from `xzvsm*` straight to `xzvsl*`? we were skipping entire ranges of the alphabet! it's like having a beautiful library but only using every 10th shelf. the problem was in how we were "carrying" when we ran out of characters at one position.
 

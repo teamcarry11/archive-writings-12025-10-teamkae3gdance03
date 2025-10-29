@@ -196,7 +196,7 @@ today we also discovered: ⚒️ (hammer and pick, U+2692)
 - pick = mining/extracting  
 - together = crafting with precision
 
-replacing 🦀 (crab/rust) with ⚒️ (hammer-pick/steel) aligns our visual language with our actual stack!
+replacing ⚒️ (crab/rust) with ⚒️ (hammer-pick/steel) aligns our visual language with our actual stack!
 
 ---
 
@@ -214,7 +214,7 @@ replacing 🦀 (crab/rust) with ⚒️ (hammer-pick/steel) aligns our visual lan
 **pending (when ready):**
 - add testing philosophy to xzvskd doc
 - create grain-steel-stdlib repo (team02)
-- replace 🦀 with ⚒️ across repos
+- replace ⚒️ with ⚒️ across repos
 - rewrite patent/docs (at tea bar with stable wifi!)
 
 **the path forward:**

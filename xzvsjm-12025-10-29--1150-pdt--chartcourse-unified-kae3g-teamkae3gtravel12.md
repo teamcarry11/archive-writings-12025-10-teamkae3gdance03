@@ -110,13 +110,13 @@ grainorder/
 
 ## 🎯 IMMEDIATE NEXT STEPS (this week)
 
-### 1. emoji unification (⚒️ for 🦀)
+### 1. emoji unification (⚒️ for ⚒️)
 
 **why:** align visual language with steel stack
 
 **scope:**
-- replace 🦀 with ⚒️ across all repos
-- EXCEPT: cancer astrology mentions (keep 🦀 for zodiac)
+- replace ⚒️ with ⚒️ across all repos
+- EXCEPT: cancer astrology mentions (keep ⚒️ for zodiac)
 - use U+2692 (cross-OS compatible on ubuntu 24.04)
 
 **repos affected:**
@@ -354,7 +354,7 @@ grainorder/
 
 ### IMMEDIATE (this week)
 
-1. ⚒️ emoji replacement (🦀 → ⚒️)
+1. ⚒️ emoji replacement (⚒️ → ⚒️)
 2. 📚 testing philosophy addition (xzvskd doc)
 3. 🏕️ continue steel migration (next 5 scripts)
 
@@ -676,7 +676,7 @@ grainorder/
 
 ### immediate (next 2 hours)
 
-1. ⚒️ replace 🦀 → ⚒️ in grainorder repo
+1. ⚒️ replace ⚒️ → ⚒️ in grainorder repo
 2. 📚 add testing philosophy to xzvskd doc
 3. 🧹 clean up any remaining debug files
 

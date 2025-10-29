@@ -1,4 +1,4 @@
-# 🦀 Team 04 (Cancer ♋) - Rust Language & Ecosystem
+# ⚒️ Team 04 (Cancer ♋) - Rust Language & Ecosystem
 
 **Team**: teamplay04 (Cancer - The Nurturer)  
 **Element**: Water  
@@ -15,11 +15,11 @@
 Cancer is the nurturer, the caretaker, the one who builds safe homes.  
 Rust is all about **safety**, **memory protection**, and **caring for your code**!
 
-Perfect alignment! 🦀💙
+Perfect alignment! ⚒️💙
 
 ---
 
-## 🦀 WHY RUST = CANCER?
+## ⚒️ WHY RUST = CANCER?
 
 ### The Cancer Archetype:
 - **Nurturing** → Rust nurtures safe code (no segfaults!)
@@ -35,7 +35,7 @@ Perfect alignment! 🦀💙
 - **Helpful compiler** (teaches, doesn't just error!)
 - **Memory safety** (no undefined behavior!)
 
-**Cancer builds safe homes. Rust builds safe programs.** 🏠🦀
+**Cancer builds safe homes. Rust builds safe programs.** 🏠⚒️
 
 ---
 
@@ -78,7 +78,7 @@ grainstore/grain12pbc/teamplay04/
 
 ---
 
-## 🦀 RUST PROJECTS
+## ⚒️ RUST PROJECTS
 
 ### 1. ICP Canisters
 ```rust
@@ -87,7 +87,7 @@ use ic_cdk_macros::*;
 
 #[query]
 fn greet(name: String) -> String {
-    format!("Hello from Rust, {}! 🦀", name)
+    format!("Hello from Rust, {}! ⚒️", name)
 }
 ```
 
@@ -101,7 +101,7 @@ pub fn register_rust_functions(engine: &mut Engine) {
 }
 
 fn rust_hello(name: String) -> String {
-    format!("Rust says hi to {}! 🦀", name)
+    format!("Rust says hi to {}! ⚒️", name)
 }
 ```
 
@@ -133,19 +133,19 @@ pub async fn store_content(data: Vec<u8>) -> String {
 - **Sideways movement** → Unique approach to memory
 - **Beach dwelling** → Between land (high-level) and sea (low-level)!
 
-**The Rust crab IS Cancer!** 🦀♋
+**The Rust crab IS Cancer!** ⚒️♋
 
 ---
 
 ## 🎨 RUST AESTHETIC
 
 **Colors:**
-- 🦀 Rust orange (#CE422B)
+- ⚒️ Rust orange (#CE422B)
 - ⚪ Silver (safety, protection)
 - 🌊 Blue (water element)
 
 **Symbols:**
-- 🦀 Crab (Ferris!)
+- ⚒️ Crab (Ferris!)
 - 🏠 House (safe memory)
 - 🛡️ Shield (borrow checker)
 - 💙 Heart (caring compiler)
@@ -167,7 +167,7 @@ Steel (team02) provides:
 - REPL experience
 ```
 
-**Together: The perfect duo!** 🦀⚡
+**Together: The perfect duo!** ⚒️⚡
 
 ### With teamtravel12 (Flow/Integration):
 ```
@@ -208,9 +208,9 @@ team04: Implements in Rust
 ---
 
 **Team**: teamplay04 (Cancer ♋)  
-**Language**: Rust 🦀  
+**Language**: Rust ⚒️  
 **Mission**: Nurture safe, fast, concurrent code!  
 **Motto**: "Fearless concurrency, loving compiler!" 💙  
 
-now == next + 1 🌾⚡🦀✨
+now == next + 1 🌾⚡⚒️✨
 

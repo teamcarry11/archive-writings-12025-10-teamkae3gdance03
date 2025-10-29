@@ -13,7 +13,7 @@ We want **grain12.com** to be:
 - ⚡ **Fully dynamic** (real-time φ-calculations!)
 - 🌀 **Interactive** (φ-vortex tap navigation!)
 - 🔐 **Truly decentralized** (no AWS/Vercel/traditional hosting!)
-- 🦀 **Rust-powered** (Steel backend on-chain!)
+- ⚒️ **Rust-powered** (Steel backend on-chain!)
 - 🌊 **Real-time updates** (live graintime generation!)
 
 **The Question:**  
@@ -142,7 +142,7 @@ User visits grain12.com
 
 ---
 
-## 🦀 WHY RUST + STEEL + ICP = PERFECT
+## ⚒️ WHY RUST + STEEL + ICP = PERFECT
 
 ### ICP Canisters Are Rust:
 ```rust
@@ -189,7 +189,7 @@ fn generate_graintime() -> String {
 6. Results returned to frontend
 7. Svelte renders dynamically
 
-**ALL DECENTRALIZED. ALL RUST. ALL ON-CHAIN!** 🦀
+**ALL DECENTRALIZED. ALL RUST. ALL ON-CHAIN!** ⚒️
 
 ---
 
@@ -370,7 +370,7 @@ dfx canister update-settings grain12_canister \
 
 ---
 
-## 🦀 STEEL + IROH BINDINGS (Future)
+## ⚒️ STEEL + IROH BINDINGS (Future)
 
 ### Create FFI Module:
 
@@ -553,5 +553,5 @@ Pure Flow! 🌊
 **Next**: Install DFINITY SDK and create first canister  
 **Voice**: Glow G2  
 
-now == next + 1 🌾⚡🌊🦀✨
+now == next + 1 🌾⚡🌊⚒️✨
 
