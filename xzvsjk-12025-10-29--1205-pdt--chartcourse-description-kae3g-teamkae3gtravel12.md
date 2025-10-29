@@ -188,11 +188,12 @@ we wrote tests for every edge case:
 ;; forced carries
 (test "xzvsnb" 15)  ; position 1 at minimum, forces carry
 
-;; near minimum  
-(test "xbdghk" 10)  ; approaching overflow
+;; near minimum with x
+(test "xbdghk" 10)  ; smallest starting with 'x'
 
-;; crossing boundaries
-(test "bdghjx" 10)  ; uses chars that don't start with 'x'!
+;; crossing boundaries (true near-overflow!)
+(test "bdghjx" 10)  ; starts with 'b', not 'x'!
+(test "bdghjn" 10)  ; approaching true minimum (bdghjk)
 ```
 
 **all tests pass.** the algorithm is mathematically sound.
