@@ -151,7 +151,7 @@ write a utility when:
 
 "decomplected" means "not tangled together". it's about separating concerns so each piece does *one thing* well.
 
-think of a tangled ball of string (complected) vs organized spools (decomplected).
+think of it like building blocks: when they're all glued together (complected), you can't rearrange them. when each block connects cleanly but can be taken apart (decomplected), you can rebuild in new ways.
 
 ### separate concerns
 
