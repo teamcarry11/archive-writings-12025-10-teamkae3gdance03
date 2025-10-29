@@ -685,7 +685,7 @@ graindb lets you define a **schema** for attributes:
 - **reliability**: microkernel is harder to crash
 - **rust ecosystem**: seamlessly integrates with graindb (also rust!)
 
-**question**: can you see how this all fits together? local databases + event log + redox os = distributed, secure, rust-native storage! 🦀🌾
+**question**: can you see how this all fits together? local databases + event log + redox os = distributed, secure, rust-native storage! ⚒️🌾
 
 ---
 
@@ -1056,5 +1056,5 @@ graindb brings together:
 **assigned to: teamtreasure02 (steel database team)**  
 **status: design specification - ready for implementation**
 
-now == next + 1 🌾⚡🕰️🦀✨
+now == next + 1 🌾⚡🕰️⚒️✨
 

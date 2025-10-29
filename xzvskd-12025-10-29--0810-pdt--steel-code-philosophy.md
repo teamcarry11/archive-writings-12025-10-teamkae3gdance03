@@ -307,7 +307,7 @@ every function should have comments that explain:
 ;; (prev-grainorder "xzvsnm") => "xzvsnl"
 ;; (prev-grainorder "xzvsnl") => "xzvsnk"
 ;;
-;; does this make sense? 🦀
+;; does this make sense? ⚒️
 
 (define (prev-grainorder current)
   ...)

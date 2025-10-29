@@ -15,7 +15,7 @@
 We need:
 - ⚡ **Dynamic compute** (φ-calculations on-demand!)
 - 💾 **Distributed storage** (content-addressed, peer-to-peer!)
-- 🦀 **Rust integration** (Steel FFI, native bindings!)
+- ⚒️ **Rust integration** (Steel FFI, native bindings!)
 - 🌊 **Real-time updates** (graintime, live data!)
 - 🔐 **True decentralization** (no AWS/Vercel!)
 
@@ -123,7 +123,7 @@ bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi
 
 ---
 
-## 🦀 PART 2: IROH + REDOX OS - Systems Integration
+## ⚒️ PART 2: IROH + REDOX OS - Systems Integration
 
 ### What is Redox OS?
 
@@ -209,7 +209,7 @@ This is the **purest possible stack**:
 - Steel scripting (Rust-hosted)
 - mantraOS interface (Rust + egui)
 
-**All Rust. All memory-safe. All decentralized.** 🦀
+**All Rust. All memory-safe. All decentralized.** ⚒️
 
 ---
 
@@ -689,5 +689,5 @@ FUTURE:    grainstore-db (custom event store)
 **Next**: Install DFINITY SDK and build first canister  
 **Voice**: Glow G2 (comprehensive, patient, thorough)  
 
-now == next + 1 🌾⚡🌊🦀✨
+now == next + 1 🌾⚡🌊⚒️✨
 
