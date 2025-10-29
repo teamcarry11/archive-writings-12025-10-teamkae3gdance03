@@ -1,6 +1,6 @@
 # chartcourse: unified vision - grain network to urbit redox risc-v
 
-**grainorder**: xzvsjl  
+**grainorder**: xzvsjm  
 **graintime**: 12025-10-29--1150-pdt--moon-shravana-asc-scor12-sun-12h  
 **author**: kae3g + glow g2  
 **team**: teamkae3gtravel12 (sagittarius ♐ / IX. the hermit - inner wisdom & the journey)  
