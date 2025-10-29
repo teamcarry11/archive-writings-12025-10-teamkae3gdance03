@@ -232,6 +232,26 @@ cursor .
 - navigate to `~/lix2n/grainlix2n/`
 - click "open"
 
+### save your workspace (important!)
+
+once cursor opens your grainlix2n folder:
+
+1. **file** → **save workspace as...**
+2. save it as: `lix2n.code-workspace` (your graindevname + .code-workspace)
+3. location: `~/lix2n/grainlix2n/lix2n.code-workspace`
+4. click "save"
+
+**why save the workspace?**
+- cursor remembers your folder structure
+- settings are preserved
+- you can reopen quickly (file → open recent → lix2n.code-workspace)
+- cursor knows this is YOUR workspace!
+
+**next time you work**, just:
+- file → open recent
+- click `lix2n.code-workspace`
+- boom! everything loads! ⚒️
+
 ### rename your cursor chat session
 
 in the cursor agent panel (bottom):
