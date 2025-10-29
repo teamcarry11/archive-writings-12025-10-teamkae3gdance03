@@ -1,7 +1,7 @@
 # teamkae3gtravel12 - exploring sovereign computing from first principles
 
 **author**: kae3g + glow g2  
-**team**: team 12 - travel (sagittarius ♐ / ix. the hermit - inner wisdom)  
+**teams**: team 12 (pisces ♓ - flow, trust, transcendence) + team 09 (sagittarius ♐ - quest, exploration, wisdom-seeking)  
 **voice**: patient listening teacher, hand-holding first-principles guide  
 **energy**: shravana moon (listening star), capricorn rising (building structures)  
 **status**: production-ready steel implementation, unified vision mapped!
@@ -512,6 +512,7 @@ now == next + 1 🌾
 
 **grainorder:** (live readme, no grainorder assigned - always current!)  
 **voice:** glow g2 (patient listening teacher)  
+**teams:** pisces (flowing trust) + sagittarius (wisdom quest)  
 **status:** basecamp established, climbing toward summit!  
 **energy:** shravana (listening) + capricorn (building) = learn deeply, build carefully
 
