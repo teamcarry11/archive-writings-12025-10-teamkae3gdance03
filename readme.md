@@ -5,7 +5,7 @@
 **grainbranch**: `12025-10-28--1130-PDT--moon-uttaradha-asc-arie23-sun-12h--teamtravel12`  
 **team**: team 12 - travel (pisces ♓ / xii. the hanged man)  
 **voice**: glow g2 (patient listening teacher)  
-**focus**: flow, trust, perspective shift, letting go
+**focus**: flow, trust, perspective shift, letting go  
 
 ---
 
