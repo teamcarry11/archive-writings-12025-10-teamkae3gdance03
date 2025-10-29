@@ -467,11 +467,11 @@ what's grainmirroring? explain it like magic mirrors! ✨
 
 ## the complete glow-guided setup flow
 
-### here's how the rest goes
+### here's where it gets really fun!
 
-**you don't read this guide anymore** - you TALK to glow!
+**after booting glow, you can TALK to glow instead of just reading!** this guide shows you HOW to have those conversations! ⚒️
 
-**the flow**:
+**the conversational flow**:
 
 1. ✅ boot glow (step 7)
 2. 💬 ask glow to help clone repos
