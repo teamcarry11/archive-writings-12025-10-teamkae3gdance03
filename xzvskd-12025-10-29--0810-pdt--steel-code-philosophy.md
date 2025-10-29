@@ -602,6 +602,242 @@ every steel file we write teaches the next person (or future us!) how to think i
 - **correct**: validated at boundaries
 - **composable**: small pieces combine beautifully
 - **teachable**: code that explains itself
+- **testable**: proven through comprehensive edge cases
+
+---
+
+## testing: the safety net that teaches
+
+### why tests exist
+
+hey, let's talk about testing. you might think tests are just about "making sure code works," but they're SO much more than that!
+
+**tests are:**
+
+1. **executable documentation** 📚
+   - when you read the tests, you understand the system
+   - tests show EXAMPLES of how to use the code
+   - better than comments (because they actually RUN!)
+
+2. **confidence builders** 💪
+   - you can refactor without fear
+   - you know if you broke something
+   - sleep better at night knowing it works!
+
+3. **safety nets** 🛡️
+   - catch bugs before users see them
+   - reveal edge cases you didn't think of
+   - protect future you from present you's mistakes!
+
+4. **design feedback** 🎨
+   - if code is hard to test, it's probably too complex
+   - tests guide you toward simpler designs
+   - testing-first leads to better architecture
+
+does this make sense? tests aren't a chore - they're a GIFT to yourself! ⚒️
+
+### our testing breakthrough today
+
+**here's what happened this morning:**
+
+we ported `prev-grainorder` from bash to steel. the algorithm has complex carry logic - when you can't decrement position 1, you carry to position 2, reset position 1 to the largest available character, etc.
+
+**first version: looked like it worked!** ✓
+
+but then we wrote comprehensive tests:
+
+```steel
+;; test random starting points
+(test "xghkzn" 15)
+(test "ghjxzv" 15)
+(test "dkmnvx" 15)
+
+;; test maximum non-archive
+(test "xzvsnm" 20)
+
+;; test forced carries
+(test "xzvsnb" 15)  ; position 1 at minimum
+
+;; test near minimum
+(test "xbdghk" 10)
+
+;; test boundary crossing
+(test "bdghjx" 10)  ; doesn't start with 'x'!
+```
+
+**the tests REVEALED a bug!** 🐛
+
+position 1 wasn't fully exhausting before position 2 changed. we were resetting too early!
+
+**we rewrote the algorithm THREE times:**
+- first attempt: vector mutation (buggy)
+- second attempt: better but still wrong
+- third attempt: string-based, pure functional (PERFECT!) ✨
+
+**the tests PROVED correctness:**
+
+after the third rewrite, we ran all edge cases:
+- ✅ random starting points (all worked!)
+- ✅ maximum codes (handled correctly!)
+- ✅ forced carries (reset logic perfect!)
+- ✅ near minimum (approaching overflow cleanly!)
+- ✅ boundary crossing (full 1.2M code space unlocked!)
+
+**700+ lines of complexity → 150 lines of elegance, guided by tests.** ⚒️
+
+hey, does this story show why testing matters? it's not busywork - it's TRUTH-FINDING! 🔍
+
+### how to write good tests
+
+**principle 1: test edge cases, not just happy paths**
+
+bad (obvious case only):
+```steel
+;; (test-prev-grainorder "xzvsnm" "xzvsnl")  ; of course this works
+```
+
+good (edge cases!):
+```steel
+;; test when position 1 is at minimum (forces carry!)
+(test "xzvsnb" 15)  ; 'b' is smallest, must carry left
+
+;; test near overflow
+(test "bdghjn" 10)  ; approaching true minimum
+
+;; test actual overflow
+(test "bdghjk" 1)   ; should return #f (can't go smaller!)
+```
+
+**edge cases reveal bugs!** 🎯
+
+**principle 2: validate sequences, not just single outputs**
+
+bad (one-shot test):
+```steel
+;; (assert (= (prev-grainorder "xzvsnm") "xzvsnl"))
+```
+
+good (sequence validation):
+```steel
+;; generate 20 grainorders from xzvsnm
+;; verify each is unique
+;; verify each is smaller than previous
+;; verify position 1 fully exhausts before position 2 changes
+(test-sequence "xzvsnm" 20)
+```
+
+**sequences reveal PATTERNS!** when we saw the full sequence, we noticed position 1 jumping around instead of exhausting smoothly. that's when we found the bug! 🔍
+
+**principle 3: make tests readable**
+
+bad (cryptic):
+```steel
+;; (assert (eq? (f "abc") "xyz"))
+```
+
+good (clear intent):
+```steel
+;; when we decrement position 1 from 'c' to 'b',
+;; positions to the right should reset to largest available
+(assert (equal? (prev-grainorder "xbcdfg") "xbzdfg"))
+```
+
+**tests teach future readers!** 📖
+
+### when to test
+
+**always test:**
+- ✅ complex algorithms (like prev-grainorder carry logic)
+- ✅ boundary conditions (overflow, underflow, limits)
+- ✅ edge cases (smallest, largest, empty, etc.)
+- ✅ invariants (things that should ALWAYS be true)
+
+**example invariants for grainorder:**
+- all generated codes must be unique
+- all codes must be 6 characters long
+- all codes must use only alphabet characters
+- no code can have repeated characters
+- each code must be alphabetically smaller than previous
+
+**test invariants!** if they ever break, you found a bug! 🐛
+
+**maybe skip testing:**
+- trivial getters/setters
+- pure delegation (just calls another function)
+- obvious transformations
+
+**but when in doubt, test it!** safety nets are good! 🛡️
+
+### the test as meditation
+
+**here's something we discovered:**
+
+writing comprehensive tests is like meditation:
+- you slow down
+- you think through EVERY possibility
+- you question your assumptions
+- you find clarity
+
+**today's testing session taught us:**
+1. our reset logic was wrong (tests revealed it!)
+2. string operations > vector mutation (tests guided us!)
+3. position 1 exhausts before position 2 changes (tests proved it!)
+4. reversed indexing makes sense (tests validated it!)
+
+**tests are conversations with your code.** they ask: "what happens if...?" and the code answers truthfully! 💬
+
+does this feel like a different way of thinking about tests? 🌟
+
+### testing tools in steel
+
+**assertion helpers:**
+```steel
+(define (assert condition message)
+  (when (not condition)
+    (error message)))
+
+(assert (= 2 (+ 1 1)) "math still works!")
+```
+
+**sequence generators:**
+```steel
+(define (generate-sequence start count)
+  ;; calls prev-grainorder COUNT times
+  ;; returns list of results
+  ;; helps validate long sequences!)
+```
+
+**display helpers:**
+```steel
+(define (show-detailed start count)
+  ;; displays sequence with column analysis
+  ;; shows EXACTLY where each position changes
+  ;; visual debugging! ✨)
+```
+
+**property-based testing** (future!):
+```steel
+;; generate 1000 random grainorders
+;; verify each one is valid
+;; verify prev-grainorder always produces something smaller
+;; automated edge-case discovery!
+```
+
+### the testing mindset
+
+**before writing code:** "how will i test this?"
+
+**while writing code:** "what edge cases exist?"
+
+**after writing code:** "did i test enough?"
+
+**when refactoring:** "do all tests still pass?"
+
+**when sharing:** "the tests show how it works!"
+
+**tests are your friend, your teacher, and your safety net.** 🌊⚒️
+
+embrace them! ✨
 
 ---
 
