@@ -9,7 +9,7 @@
 
 ---
 
-## why redox os? 🦀
+## why redox os? ⚒️
 
 **redox is different from linux!**
 
@@ -19,7 +19,7 @@
 - rust from the ground up
 - microkernel (not monolithic like linux)
 
-### written in rust 🦀
+### written in rust ⚒️
 ```
 kernel: Rust
 drivers: Rust
@@ -167,7 +167,7 @@ zstd -d redox_demo_x86_64_2024-09-07_1225_harddrive.img.zst
 # result: redox_demo_x86_64_2024-09-07_1225_harddrive.img
 ```
 
-**now you have a bootable disk image!** 🦀
+**now you have a bootable disk image!** ⚒️
 
 ### alternative: daily images (if needed)
 
@@ -282,7 +282,196 @@ ls time:        # time service
 
 ---
 
-## step 5: understand redox filesystem (20 min)
+## step 4b: what we actually learned! (real session notes) ⚒️
+
+### boot with QEMU (simpler than virt-manager!)
+
+**the command that worked:**
+```bash
+cd ~/redox-vm
+qemu-system-x86_64 -enable-kvm -cpu host -m 1024 -smp 1 \
+  -drive file=redox_demo_x86_64_2024-09-07_1225_harddrive.img,format=raw \
+  -device e1000,netdev=net0 -netdev user,id=net0
+```
+
+**resources:**
+- RAM: 1024MB (1GB) - works great!
+- CPU: 1 core - Cursor stays responsive!
+- Storage: 1.5GB harddrive.img
+
+**boots in ~10 seconds!** 🚀
+
+### resolution selection
+
+**what you see:** Redox bootloader asks for screen resolution
+
+**recommendations:**
+- 1024x768 (4:3) - classic, performant
+- 1280x800 (8:5) - modern, efficient
+- 800x600 (4:3) - minimal, fastest
+
+**pick what feels good!** arrow keys + enter to select
+
+### login screen
+
+**credentials:**
+- username: `user`
+- password: (leave empty! no password!)
+
+**click "Login" or press Enter** → Orbital desktop appears! ✨
+
+### first commands that worked
+
+```bash
+# system info
+user:~# uname -a
+Redox 0.4.1 x86_64
+
+# see all URL schemes (Redox magic!)
+user:~# ls /scheme
+acpi  bga  chan  debug  display.vesa  dns  escalate  event  
+fbcon  file  icmp  initfs  input  ip  irq  itimer  
+kernel.acpi  log  logging  memory  netcfg  
+network.pci-00-00-03.0_e1000  null  orbital  pipe  proc  
+pty  rand  scheme  serio  shm  sys  tcp  thisproc  
+time  udp  zero
+
+# memory usage
+user:~# free
+Mem:
+total: 1013728 KB (1GB)
+used: 234076 KB (234MB)
+free: 779652 KB (780MB)
+
+# hostname
+user:~# cat /etc/hostname
+redox
+
+# list root via file scheme
+user:~# ls file:///
+apps  bin  boot  dev  etc  filesystem.toml  home  
+include  lib  libexec  pkg  root  share  ssl  
+tmp  ui  usr
+
+# see available programs
+user:~# ls /bin
+acid  audiod  background  bash  calc  cat  chmod  chown  
+clear  comm  cp  curl  date  df  diff  echo  env  
+expand  expr  factor  false  fgrep  find  git  grep  
+gzip  head  id  info  kill  less  ln  login  ls  man  
+mkdir  mv  nc  nl  ntp  nu  od  paste  ping  printf  
+ps  pwd  rm  rmdir  sh  sleep  sort  stat  sudo  sum  
+tail  tar  tee  test  time  touch  tr  true  uname  
+unzip  uptime  wc  which  whoami  whois
+
+# see running processes
+user:~# ps
+# (shows process table - everything is running!)
+```
+
+### what DIDN'T work (learned!)
+
+```bash
+# these commands aren't available in Redox:
+user:~# ip addr
+ion: command not found: ip
+
+user:~# ifconfig
+ion: command not found: ifconfig
+
+# can't cat schemes directly:
+user:~# cat time:
+cat: time:: No such file or directory (os error 2)
+
+# heredocs don't work in Ion shell:
+user:~# cat > file << 'EOF'
+ion: syntax error: heredocs are not a part of Ion.
+
+# ls on schemes doesn't work:
+user:~# ls network:
+# (doesn't work like ls file:///)
+```
+
+**key insight:** Redox is NOT unix! different shell (Ion), different commands, different patterns!
+
+### Ion shell differences
+
+**Redox uses Ion shell** (not bash/zsh!)
+
+**differences:**
+- no heredocs (use cat with redirection instead)
+- different syntax for some operations
+- Rust-based shell
+- simpler than bash (by design!)
+
+**learning Ion:** https://doc.redox-os.org/ion-manual/
+
+---
+
+## step 5: clone redox source for learning (15 min)
+
+### why clone the source?
+
+**reasons:**
+- read the kernel code (it's Rust! readable!)
+- understand drivers (learn by reading!)
+- build custom Redox (later!)
+- contribute upstream (eventually!)
+
+**redox source is SMALL** (~17k files, much smaller than Linux!)
+
+### clone from GitLab:
+
+```bash
+# on Ubuntu host (not in VM!):
+mkdir -p ~/gitlab/redox-os
+cd ~/gitlab/redox-os
+git clone https://gitlab.redox-os.org/redox-os/redox.git
+
+# takes ~2 minutes
+# size: ~8.4 MB (compressed), ~200MB (unpacked)
+```
+
+### grainmirror into grainkae3g:
+
+```bash
+# create grainstore directory
+mkdir -p ~/kae3g/grainkae3g/grainstore/redox-os
+
+# symlink redox source
+ln -s ~/gitlab/redox-os/redox ~/kae3g/grainkae3g/grainstore/redox-os/redox
+
+# now you can access in Cursor:
+# grainstore/redox-os/redox/ (symlinked to ~/gitlab/redox-os/redox/)
+```
+
+**gitignore already updated!** `grainstore/redox-os/` is ignored so we don't commit 17k files! ✅
+
+### explore the source:
+
+```bash
+cd ~/gitlab/redox-os/redox
+
+# key directories:
+ls -la
+# kernel/       - the microkernel (Rust!)
+# drivers/      - device drivers (all Rust!)
+# schemes/      - URL schemes implementation
+# cookbook/     - package recipes
+# installer/    - installation tools
+```
+
+**read some kernel code:**
+```bash
+# look at kernel main
+cat kernel/src/main.rs | head -50
+
+# wow, it's Rust! clean! readable!
+```
+
+---
+
+## step 5b: understand redox filesystem (20 min)
 
 ### key directories:
 
@@ -345,7 +534,127 @@ pkg list
 
 ---
 
-## step 7: explore source code (optional, 30 min)
+## step 7: what we learned from first boot! ⚒️
+
+### commands that work:
+
+```bash
+uname -a              # ✅ Redox 0.4.1 x86_64
+cat /etc/hostname     # ✅ redox
+ls /scheme            # ✅ shows all URL schemes!
+ps                    # ✅ process list
+free                  # ✅ memory usage (1013728 total, ~234MB used!)
+ls file:///           # ✅ root filesystem via file scheme
+ls /bin               # ✅ available programs (lots! git, curl, bash, etc!)
+mkdir -p ~/.ssh       # ✅ create directories
+chmod 700 ~/.ssh      # ✅ set permissions
+```
+
+### commands that DON'T work (yet):
+
+```bash
+ip addr               # ❌ ion: command not found
+ifconfig              # ❌ ion: command not found
+cat time:             # ❌ schemes aren't files! can't cat them directly
+ls network:           # ❌ not accessible this way
+cat > file << 'EOF'   # ❌ ion doesn't support heredocs!
+```
+
+### key realizations:
+
+**1. ion shell is NOT bash!**
+- no heredocs (use `echo` or redirection)
+- different syntax
+- simpler, cleaner
+
+**2. schemes are special resources!**
+- `file:///` = filesystem access
+- `time:` = time service (not a file!)
+- `network:` = network stack (not ls-able)
+- they're **services**, not directories!
+
+**3. Redox is minimal!**
+- no `ip` command (yet)
+- no `ifconfig` (yet)
+- networking works differently
+- this is GOOD - fresh start!
+
+**4. memory is efficient!**
+- 1GB total, only 234MB used
+- runs smoothly with minimal resources
+- perfect for VMs!
+
+---
+
+## step 8: clone redox source (30 min)
+
+### why clone the source?
+
+**learning by reading!**
+- understand kernel architecture
+- see how drivers work
+- learn capability-based security
+- read Rust at OS level!
+
+**customization!**
+- build your own redox
+- add custom drivers
+- create grain-redox distro!
+
+### clone from GitLab:
+
+```bash
+# on your Ubuntu host (NOT in Redox VM!):
+mkdir -p ~/gitlab/redox-os
+cd ~/gitlab/redox-os
+git clone https://gitlab.redox-os.org/redox-os/redox.git
+
+# this downloads ~17k files, 8.4MB
+# takes ~2-3 minutes on good connection
+```
+
+### grainmirror into grainkae3g:
+
+```bash
+# create grainstore directory
+mkdir -p ~/kae3g/grainkae3g/grainstore/redox-os
+
+# symlink redox source
+ln -s ~/gitlab/redox-os/redox ~/kae3g/grainkae3g/grainstore/redox-os/redox
+
+# add to gitignore (already done!)
+# grainstore/redox-os/ is ignored
+# symlink tracked, contents external!
+```
+
+**now you can read redox source in Cursor!** ⚒️
+
+### explore the source:
+
+```bash
+cd ~/gitlab/redox-os/redox
+
+# key directories:
+ls -la
+# kernel/      - microkernel (Rust!)
+# drivers/     - device drivers (all Rust!)
+# schemes/     - URL scheme implementations
+# cookbook/    - package recipes
+# installer/   - installation tools
+```
+
+### read some kernel code:
+
+```bash
+# kernel entry point
+cat kernel/src/main.rs | head -50
+
+# wow! readable Rust OS code!
+```
+
+---
+
+## step 9: explore source code (optional, 30 min)
 
 ### clone redox on your Ubuntu host:
 
