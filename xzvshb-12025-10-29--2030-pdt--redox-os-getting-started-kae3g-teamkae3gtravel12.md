@@ -132,23 +132,51 @@ sudo systemctl status libvirtd
 
 ## step 2: download redox os (10 min)
 
-### get the latest ISO:
+### get the latest stable release:
 
 ```bash
 # create redox directory
 mkdir -p ~/redox-vm
 cd ~/redox-vm
 
-# download latest Redox ISO (demo version)
-# check: https://static.redox-os.org/releases/
-wget https://static.redox-os.org/releases/0.8.0/x86_64/redox_demo_x86_64_2023-11-12_638_harddrive.iso
+# download Redox 0.9.0 stable (Sept 2024)
+# demo variant with harddrive image
+wget https://static.redox-os.org/releases/0.9.0/x86_64/redox_demo_x86_64_2024-09-07_1225_harddrive.img.zst
 
-# or build your own (we'll do this in week 2!)
+# download SHA256 checksums
+wget https://static.redox-os.org/releases/0.9.0/x86_64/SHA256SUM
+
+# verify checksum (good security practice!)
+sha256sum -c SHA256SUM --ignore-missing
 ```
 
-**current stable**: 0.8.0 (as of late 2023)  
-**file size**: ~400MB  
+**current stable**: 0.9.0 (September 2024)  
+**file format**: `.img.zst` (compressed with Zstandard)  
+**file size**: ~350MB compressed, ~2GB uncompressed  
 **boot time**: ~10 seconds!
+
+### decompress the image:
+
+```bash
+# install zstd if not already installed
+sudo apt install zstd
+
+# decompress the image
+zstd -d redox_demo_x86_64_2024-09-07_1225_harddrive.img.zst
+
+# result: redox_demo_x86_64_2024-09-07_1225_harddrive.img
+```
+
+**now you have a bootable disk image!** 🦀
+
+### alternative: daily images (if needed)
+
+if stable 0.9.0 doesn't work, try daily builds:
+- https://static.redox-os.org/img/x86_64/
+- these are bleeding-edge (might be unstable!)
+- use for testing latest features
+
+**for learning: use stable 0.9.0!** ⚒️
 
 ---
 
