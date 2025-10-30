@@ -1,9 +1,36 @@
-# grain - package manager for steel modules
+# grain - package manager for steel modules (IDEA - future)
 
 **grainorder**: xzvshk  
 **graintime**: 12025-10-29--1830-pdt--moon-shravana-asc-taur07-sun-08h  
 **team**: teamtreasure02 (taurus ♉ / II. the high priestess - building blocks)  
-**status**: MVP specification complete, Rust CLI skeleton implemented! 🌾⚒️
+**mirrored from**: teamtreasure02/grain-idea  
+**status**: ⚠️ **IDEA** - defer until after Redox OS mastery! 🏔️  
+**priority**: Redox OS > package management  
+**decomplection**: needs refactor to function-box-* pattern
+
+---
+
+## ⚠️ why is this an IDEA?
+
+**priority shift: Redox OS first!**
+
+### the realization:
+
+**package managers = convenience**  
+**Redox OS = sovereignty foundation**
+
+we can use grain modules TODAY without a package manager:
+```bash
+git clone https://github.com/teamtreasure02/grainorder
+cd grainorder
+steel grainorder.scm  # works!
+```
+
+**grain PM makes it EASIER, not POSSIBLE!**
+
+**for now: focus on Redox OS mastery!** 🏔️🦀
+
+see also: [grainsteel-idea](https://github.com/teamtreasure02/grainsteel-idea) (system packages wrapper)
 
 ---
 
