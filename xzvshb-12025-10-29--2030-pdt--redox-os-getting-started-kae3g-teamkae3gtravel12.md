@@ -180,52 +180,53 @@ if stable 0.9.0 doesn't work, try daily builds:
 
 ---
 
-## step 3: create VM with virt-manager (20 min)
+## step 3: boot redox with QEMU (5 min)
 
-### launch virt-manager:
+### the direct approach (what actually works):
 
 ```bash
-virt-manager &
-# or find it in your Ubuntu app menu
+cd ~/redox-vm
+
+# boot redox with minimal resources (keeps Cursor responsive!)
+qemu-system-x86_64 \
+  -enable-kvm \
+  -cpu host \
+  -m 1024 \
+  -smp 1 \
+  -drive file=redox_demo_x86_64_2024-09-07_1225_harddrive.img,format=raw \
+  -device e1000,netdev=net0 \
+  -netdev user,id=net0
 ```
 
-### create new VM:
+**resource settings:**
+- **RAM**: 1024MB (1GB - keeps Cursor fast!)
+- **CPU**: 1 core (minimal load)
+- **KVM**: enabled (hardware acceleration)
+- **networking**: NAT (default QEMU network)
 
-1. **click "Create a new virtual machine"**
+### what happens next:
 
-2. **choose installation method:**
-   - select "Local install media (ISO or CDROM)"
-   - click forward
+1. **QEMU window opens** (might be behind other windows - Alt+Tab!)
+2. **boot loader appears** - shows resolution options
+3. **select resolution**: arrow keys to `1024x768 (4:3)`, press Enter
+4. **Orbital GUI boots** - ~10 seconds
+5. **login screen** - username: `user`, password: (empty)
+6. **desktop appears!** ⚒️
 
-3. **select ISO:**
-   - browse to `~/redox-vm/redox_demo_*.iso`
-   - uncheck "Automatically detect from installation media"
-   - in "Operating system" search box, type "generic"
-   - select "Generic Linux 2020" or similar
-   - click forward
+### if QEMU lags Cursor:
 
-4. **configure memory and CPU:**
-   - memory: 2048 MB (2 GB)
-   - CPUs: 2
-   - click forward
+reduce RAM further:
+```bash
+# ultra-minimal (512MB):
+qemu-system-x86_64 \
+  -enable-kvm \
+  -cpu host \
+  -m 512 \
+  -smp 1 \
+  -drive file=redox_demo_x86_64_2024-09-07_1225_harddrive.img,format=raw
+```
 
-5. **configure storage:**
-   - enable storage: YES
-   - create disk image: 10 GB
-   - click forward
-
-6. **name and finish:**
-   - name: "redox-demo"
-   - check "Customize configuration before install"
-   - click finish
-
-7. **customize hardware:**
-   - **display**: set to "Spice server"
-   - **video**: set to "Virtio"
-   - **network**: NAT (default is fine)
-   - click "Begin Installation"
-
-**VM will boot!** 🚀
+Redox is designed to run on minimal hardware! ⚒️
 
 ---
 
