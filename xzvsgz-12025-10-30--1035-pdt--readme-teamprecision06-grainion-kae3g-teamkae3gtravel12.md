@@ -5,20 +5,23 @@
 **source**: https://github.com/teamprecision06/grainion  
 **org**: teamprecision06  
 **team**: team 06 (virgo ♍ / VI. the lovers)  
-**author**: kae3g
+**author**: kae3g  
+**grainmirror**: teamkae3gtravel12 (cross-repo archive)
 
 ---
 
 ## grainmirror metadata
 
-this is a **grainmirror** of the active readme from `teamprecision06/grainion`.
+this is a **grainmirror** of the grainion readme, stored in `kae3g/teamkae3gtravel12` for cross-repo archival.
 
-**grainmirror purpose**: create immutable temporal snapshots of active development repos in the teamkae3gtravel12 grainstore.
+**dual-archive pattern:**
+- **source repo**: `teamprecision06/grainion/xzvsgz-...-team06.md` (local history)
+- **grainmirror**: `teamkae3gtravel12/xzvsgz-...-team12.md` (this file - central archive)
+- **active readme**: `teamprecision06/grainion/readme.md` (current state)
 
-**relationship**:
-- **active source**: `/home/xy/github/teamprecision06/grainion/readme.md`
-- **grainmirror**: this file
-- **temporal anchor**: grainorder `xzvsgz` + timestamp `12025-10-30--1035-pdt`
+**grainorder pattern**: each update gets a new grainorder (alphabetically descending = chronologically ascending when sorted a→z)
+
+**next snapshot**: will get grainorder < `xzvsgz` (earlier in alphabet = newer in time)
 
 ---
 
