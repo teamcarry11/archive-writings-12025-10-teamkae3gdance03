@@ -1,7 +1,7 @@
 # redox os + alpine vps deployment guide - sovereign infrastructure
 
-**grainorder**: xzvshj  
-**graintime**: 12025-10-29--1845-pdt--moon-shravana-asc-taur07-sun-08h  
+**grainorder**: xzvshg  
+**graintime**: 12025-10-29--1840-pdt--moon-shravana-asc-taur07-sun-08h  
 **author**: kae3g + glow g2  
 **teams**: team 02 (taurus ♉ - building) + team 12 (pisces ♓ - flow)  
 **purpose**: deploy grain network on Redox OS (local VM) + Alpine Linux (cloud VPS)  
