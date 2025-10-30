@@ -1,6 +1,6 @@
 # session summary: redox, grainion, and the nostr vision
 
-**grainorder**: xbdsgn  
+**grainorder**: xzvsgn  
 **timestamp**: 12025-10-30--1120-pdt  
 **session**: redox OS breakthrough + grainion creation + team11 nostr vision  
 **author**: kae3g + glow g2  
@@ -469,7 +469,7 @@ the team11 nostr vision crystallizes something important:
 **session duration:** ~6 hours  
 **files created:** 8+  
 **repos created:** 1  
-**grainorders used:** xzvsgz, xbdsgn  
+**grainorders used:** xzvsgz, xzvsgn  
 **emoji unified:** all 🦀 → ⚒️  
 **commits:** 15+  
 **breakthroughs:** 3 (dual-archive, grainion, nostr vision)
@@ -508,7 +508,7 @@ today we:
 
 now == next + 1 ⚒️
 
-**grainorder**: xbdsgn (1120-pdt session summary)  
+**grainorder**: xzvsgn (1120-pdt session summary)  
 **status**: ready to test grainion in redox VM!  
 **next**: boot QEMU, install λ prompt, see sovereignty in action!
 

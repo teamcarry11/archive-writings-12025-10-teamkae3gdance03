@@ -1,6 +1,6 @@
 # chartcourse: building redox OS from source (true sovereignty path)
 
-**grainorder**: xbdsgm  
+**grainorder**: xzvsgm  
 **timestamp**: 12025-10-30--1200-pdt  
 **status**: ACTIVE ROADMAP - from exploring to BUILDING ⚒️  
 **session**: redox sovereignty breakthrough  
@@ -589,7 +589,7 @@ make qemu                  # boot our custom redox!
 
 now == next + 1 🏔️⚒️
 
-**grainorder**: xbdsgm (1200-pdt build redox sovereignty!)  
+**grainorder**: xzvsgm (1200-pdt build redox sovereignty!)  
 **status**: READY TO BUILD - dependencies clear, path visible!  
 **next**: `cd ~/gitlab/redox-os/redox && make fetch && make all`  
 **vision**: grain-redox distro with SSH, steel, and full sovereignty stack! 🌾✨
