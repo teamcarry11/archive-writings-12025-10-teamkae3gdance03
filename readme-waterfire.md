@@ -932,6 +932,20 @@ the present moment (you reading this!) leads to the next moment (what you do wit
 
 ---
 
+## 📜 license (the legal part - but still friendly!)
+
+dual-licensed under your choice of:
+- **mit license** - see [license-mit.md](license-mit.md)
+- **apache license 2.0** - see [license-apache.md](license-apache.md)
+
+you may use this software under either license, or under any other permissive open source license of your choosing, provided you include attribution to the original authors.
+
+**we believe in maximum freedom for users and developers!** 🌾✨
+
+**what does this mean?** you can use our code in YOUR projects, change it, share it, build with it - just remember to give credit! 💚
+
+---
+
 🌾 now == next + 1 🌾
 
 **grainorder**: xzvsjh (even SMALLER than the others!)  

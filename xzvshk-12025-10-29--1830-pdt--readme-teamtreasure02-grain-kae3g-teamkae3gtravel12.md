@@ -316,6 +316,18 @@ specs = "grainbuild-specs.scm"
 
 ---
 
+## license
+
+dual-licensed under your choice of:
+- **mit license** - see [license-mit.md](license-mit.md)
+- **apache license 2.0** - see [license-apache.md](license-apache.md)
+
+you may use this software under either license, or under any other permissive open source license of your choosing, provided you include attribution to the original authors.
+
+**we believe in maximum freedom for users and developers!** 🌾
+
+---
+
 now == next + 1 🌾
 
 **grainorder**: xzvshk (1830-PDT grain package manager!)  
