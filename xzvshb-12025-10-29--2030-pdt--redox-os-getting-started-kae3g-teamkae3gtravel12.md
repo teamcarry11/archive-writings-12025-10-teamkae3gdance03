@@ -708,6 +708,82 @@ by end of week 1, you should have:
 
 ---
 
+## step 9: install grainion (λ prompt!) (15 min)
+
+### what is grainion?
+
+**grainion** is the λ prompt for redox OS ion shell - inspired by grainzsh!
+
+- **λ prompt** (functional, beautiful)
+- **grain aliases** (gb, gt, gf, gs)
+- **steel integration** (auto-check + path setup)
+- **minimal** (one config file!)
+
+**source**: https://github.com/teamprecision06/grainion
+
+### manual installation (for now):
+
+since redox 0.9.0 demo doesn't have full networking yet, we'll manually create the config:
+
+```ion
+# in redox VM terminal:
+mkdir -p ~/.config/ion
+
+# create initrc file:
+# (we'll type this line by line since no heredocs in ion!)
+echo "# grainion - ion shell configuration" >> ~/.config/ion/initrc
+echo "let PROMPT = \"λ \"" >> ~/.config/ion/initrc
+echo "echo \"λ grainion loaded! ⚒️\"" >> ~/.config/ion/initrc
+```
+
+### test the λ prompt:
+
+```ion
+# restart ion shell (or open new terminal):
+# you should see:
+λ grainion loaded! ⚒️
+λ
+```
+
+**beautiful!** ⚒️
+
+### full config (when networking works):
+
+future vision - download from GitHub:
+
+```ion
+# when redox has curl/wget:
+curl -o ~/.config/ion/initrc https://raw.githubusercontent.com/teamprecision06/grainion/master/template/initrc
+
+# reload shell
+λ
+```
+
+### what you get:
+
+```ion
+λ  # beautiful functional prompt!
+λ echo "testing grainion"
+testing grainion
+λ ls
+...
+λ
+```
+
+**the same λ prompt as grainzsh, now on redox!** ⚒️
+
+### next: add grain aliases when steel works!
+
+once we have steel on redox:
+- `gb` = grainbarrel
+- `gt` = graintime  
+- `gf` = grainflow
+- `gs` = grainsync
+
+**full grain integration!** 🌾
+
+---
+
 ## troubleshooting 🔧
 
 ### VM won't boot?
